@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ücretsiz CV ve LinkedIn Analizi — Network ve Siber Güvenlik | Cemal Taner</title>
+<meta name="description" content="Network veya siber güvenlik alanına girmek isteyenler için ücretsiz CV/LinkedIn analizi, 30 günlük eksik kapatma planı ve sertifika yol haritası. Verilerin tarayıcından çıkmaz.">
+<meta property="og:title" content="Ücretsiz CV ve LinkedIn Analizi — Network ve Siber Güvenlik">
+<meta property="og:description" content="CV’ni yapıştır, hedef rolünü seç; 30 günlük eksik kapatma planı ve sertifika yol haritası al. Ücretsiz, kayıt yok, veri gönderilmez.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--bg:#f4f6fb;--card:#fff;--line:#e2e8f0;--navy:#0b1b3a;--teal:#0d9488;--teal2:#14b8a6;--amber:#d97706;--red:#dc2626;--green:#16a34a;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--teal)}a:hover{color:#0f766e}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,#0b1b3a 0%,#12305f 60%,#0d6b6b 100%);color:#fff;padding:54px 0 70px}
+.hero h1{font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+.hero p{max-width:680px;font-size:1.08rem;color:#d6e2f5;margin:0 0 18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:99px;font-size:.88rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:-34px 0 26px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.step b{display:block;color:var(--teal);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 6px 18px rgba(15,23,42,.05);margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 5px}
+select,textarea,input[type=file]{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:230px;resize:vertical;font-size:.95rem}
+select:focus,textarea:focus{outline:2px solid var(--teal2);outline-offset:1px}
+.hint{font-size:.85rem;color:var(--mut);margin:5px 0 0}
+.row{margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+.btn:hover{background:#0f766e}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #cbd5e1;padding:9px 16px}
+.btn.ghost:hover{background:#f1f5f9}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:10px 14px;font-size:.9rem;margin-top:16px}
+#msg{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 14px;margin-top:12px}
+details.opt summary{cursor:pointer;font-weight:600;color:var(--teal)}
+/* sonuçlar */
+.res-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.res-head h2{margin:0 0 2px;font-size:1.6rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 8px}
+.score{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:#f8fafc}
+.score small{display:block;color:var(--mut)}
+.ring{--p:0;width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),#e2e8f0 0)}
+.ring span{width:54px;height:54px;border-radius:50%;background:#f8fafc;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.score.low .ring{background:conic-gradient(var(--red) calc(var(--p)*1%),#e2e8f0 0)}
+.score.mid .ring{background:conic-gradient(var(--amber) calc(var(--p)*1%),#e2e8f0 0)}
+.found{margin:8px 0 0;font-size:.95rem}
+#results section{margin-top:30px;border-top:1px solid var(--line);padding-top:6px}
+#results h3{font-size:1.2rem;margin:16px 0 10px}
+#results h4{margin:0 0 4px}
+.muted{color:var(--mut)}.small{font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;border:1px solid;border-radius:99px;padding:6px 12px;cursor:pointer;background:#fff;display:inline-flex;gap:6px;align-items:center}
+.chip i{font-style:normal;font-size:.78rem;opacity:.85}
+.chip b{font-size:.6rem;letter-spacing:1px;opacity:.7}
+.chip.ok{background:#f0fdf4;border-color:#86efac;color:#166534}
+.chip.part{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+.chip.miss{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+.chip:hover{filter:brightness(.97);transform:translateY(-1px)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.checks p{margin:2px 0 0;font-size:.9rem;color:#334155}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none;background:#cbd5e1}
+.checks .ok .dot{background:var(--green)}.checks .part .dot{background:var(--amber)}.checks .miss .dot{background:var(--red)}
+.certs{list-style:none;counter-reset:c;padding:0;margin:0;display:grid;gap:10px}
+.certs li{counter-increment:c;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-left:5px solid #94a3b8;border-radius:10px;padding:12px 14px}
+.certs li.next{border-left-color:var(--teal);background:#f0fdfa}.certs li.have{border-left-color:var(--green);background:#f0fdf4}
+.certs p{margin:2px 0 0;font-size:.9rem;color:#334155}
+.certs .meta{display:flex;flex-direction:column;font-size:.85rem;color:var(--mut);text-align:right}
+.tag{font-size:.7rem;font-weight:700;border-radius:6px;padding:2px 7px;letter-spacing:.02em;white-space:nowrap}
+.tag.own{background:#ccfbf1;color:#115e59}.tag.free{background:#e0e7ff;color:#3730a3}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px}
+@media(max-width:560px){.weeks{grid-template-columns:1fr}}
+.week{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfdff}
+.week header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.wn{background:var(--navy);color:#fff;border-radius:8px;padding:2px 9px;font-size:.8rem;font-weight:700}
+.week header small{margin-left:auto;color:var(--mut)}
+.week footer{margin-top:10px;font-size:.88rem;background:#f1f5f9;border-radius:8px;padding:8px 10px;color:#334155}
+details summary{cursor:pointer;font-weight:600;margin:8px 0 2px}
+details summary small{font-weight:400;color:var(--mut)}
+.tasks{margin:6px 0 6px;padding-left:20px}.tasks li{margin:3px 0;font-size:.95rem}
+.proj{margin:4px 0;font-size:.95rem}
+.res{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:7px}
+.res li{font-size:.92rem}.res .tag{margin-right:4px}
+.res.mini li{font-size:.85rem}
+.soon{color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.overflow{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:.92rem}
+.li{display:grid;gap:8px}
+.quote{margin:4px 0;background:#f1f5f9;border-left:4px solid var(--teal);padding:10px 14px;border-radius:6px;font-weight:600}
+.disc{margin-top:26px;font-size:.82rem;color:var(--mut)}
+footer.site{padding:26px 0 44px;color:var(--mut);font-size:.9rem;text-align:center}
+footer.site a{margin:0 8px}
+@media print{
+  .hero,.steps,#form,.no-print,footer.site{display:none!important}
+  body{background:#fff}.card{box-shadow:none;border:0;padding:0}
+  details{display:block}details>*{display:block}
+  .week{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Ücretsiz CV ve LinkedIn Analizi<br>Network &amp; Siber Güvenlik Adayları İçin</h1>
+    <p>CV’ni ve hedef rolünü gir; becerilerini rolün gereksinimleriyle karşılaştıralım, <b>30 günlük eksik kapatma planı</b> ve <b>sertifika yol haritası</b> çıkaralım.</p>
+    <div class="pills"><span>Ücretsiz, kayıt yok</span><span>CV’n tarayıcından çıkmaz</span><span>Türkçe &amp; İngilizce CV</span><span>7 farklı rol</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="steps">
+    <div class="step"><b>1 · Gir</b>CV veya LinkedIn metnini yapıştır (ya da PDF yükle) ve hedef rolünü seç.</div>
+    <div class="step"><b>2 · Düzelt</b>Yarı otomatik analiz yanlış tespit ettiyse becerileri tek tıkla kendin düzelt.</div>
+    <div class="step"><b>3 · Uygula</b>Haftalık görevler, sertifika sırası, Türkçe ve ücretsiz İngilizce kaynaklar.</div>
+  </div>
+
+  <section class="card" id="form">
+    <div class="grid3">
+      <div><label for="role">Hedef rol</label><select id="role"></select><p class="hint" id="roleDesc"></p></div>
+      <div><label for="level">Mevcut seviyen</label>
+        <select id="level"><option value="sifir">Sıfırdan başlıyorum</option><option value="orta">Temel bilgim var (öğrenci / 0–2 yıl)</option><option value="ileri">Deneyimliyim (rol değiştiriyorum)</option></select></div>
+      <div><label for="hours">Günlük çalışma süresi</label>
+        <select id="hours"><option value="1">1 saat</option><option value="2" selected>2 saat</option><option value="3">3 saat</option><option value="4">4 saat</option></select></div>
+    </div>
+
+    <div class="row">
+      <label for="cv">CV veya LinkedIn profil metni</label>
+      <textarea id="cv" placeholder="CV’ni buraya yapıştır. LinkedIn için: Profilin → Daha fazla → “PDF olarak kaydet”, ardından PDF’i aşağıdan yükle veya metni kopyala."></textarea>
+      <div class="row" style="margin-top:8px"><input type="file" id="file" accept=".pdf,.txt,.md"><p class="hint" id="fileNote">PDF/TXT yükleyebilirsin. Dosya sunucuya gönderilmez; tarayıcında okunur.</p></div>
+    </div>
+
+    <details class="opt row"><summary>İsteğe bağlı: hedeflediğin iş ilanını yapıştır</summary>
+      <textarea id="job" style="min-height:120px;margin-top:8px" placeholder="İlan metnini yapıştırırsan, ilandaki teknik beceriler gereksinim listesine eklenir ve CV’nde eksik olanlar planına girer."></textarea>
+    </details>
+
+    <div class="privacy"><span>🔒</span><span><b>Gizlilik:</b> Analiz tamamen senin tarayıcında çalışır. Metnin hiçbir sunucuya gönderilmez, kaydedilmez ve çerez kullanılmaz. (PDF okumak için yalnızca PDF.js kütüphanesi bir CDN’den indirilir.)</span></div>
+    <div id="msg" hidden></div>
+    <div class="btns">
+      <button class="btn" id="analyze">Analiz Et</button>
+      <button class="btn ghost" id="sample" type="button">Örnek CV ile dene</button>
+      <button class="btn ghost" id="clear" type="button">Temizle</button>
+    </div>
+  </section>
+
+  <section class="card" id="results" hidden></section>
+</main>
+
+<footer class="site wrap">
+  <p>Bu araç <b>Cemal Taner</b> tarafından hazırlanmıştır — Cisco Networking Academy eğitmeni, ağ ve bilgi güvenliği danışmanı.<br>
+  Önerilerdeki “Cemal Taner içerikleri” yazarın kendi ürünleridir ve ayrıca etiketlenmiştir; ücretsiz İngilizce kaynaklar bağımsızdır.</p>
+  <p><a href="https://www.cemaltaner.com.tr" target="_blank" rel="noopener">cemaltaner.com.tr</a>
+  <a href="https://www.youtube.com/@cemaltanercomtr" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://github.com/ctaner" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
